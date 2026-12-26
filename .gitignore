@@ -1,0 +1,16 @@
+# Local databases contain user data (including password hashes) — never commit them.
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Secrets / local config
+.env
+
+# Virtual environments
+venv/
+.venv/

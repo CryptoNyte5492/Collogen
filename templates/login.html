@@ -32,6 +32,7 @@
       <div class="login-form">
         <h2>Login</h2>
         <form method="POST">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
           <label for="login-username"><h4>Enter your username</h4></label>
           <input type="text" id="login-username" placeholder="Username" name="username" required/>
           <label for="login-password"><h4>Enter your password</h4></label>

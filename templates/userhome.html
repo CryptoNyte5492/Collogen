@@ -10,6 +10,7 @@
     <header>
       <nav>
         <h1>🗂️ <button class="user">{{user.username}}</button> Collections</h1>
+      <form method="POST" action="{{url_for('logout')}}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-link">Log out</button></form>
       </nav>
     </header>
     <div class="main">
@@ -19,11 +20,12 @@
             <h3>{{ col.name }}</h3>
             <p>{{ col.items|length }} item{{ 's' if col.items|length != 1 else '' }}</p>
             </a>
-            <a class="text-danger" href="{{url_for('delete', coll_id=col.id)}}">Delete</a>
+            <form method="POST" action="{{url_for('delete', coll_id=col.id)}}" onsubmit="return confirm('Delete this collection and all its items?')"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-link text-danger p-0">Delete</button></form>
         {% endfor %}
       </div>
 
-      <form id="add-item-form" method="POST" action="{{url_for('add_collection', user_id=user.id)}}">
+      <form id="add-item-form" method="POST" action="{{url_for('add_collection')}}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
         <input type="text" class="form" placeholder="New Collection Name" name="title" required/>
         <button type="submit" class="button-71" role="button">➕ New Collection</button>
       </form>

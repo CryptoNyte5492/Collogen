@@ -29,6 +29,7 @@
       <div class="signup-form">
         <h2>Create Account</h2>
         <form method="POST">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
           <label for="signup-username"><h4>Choose a username</h4></label>
           <input type="text" id="signup-username" placeholder="Username" name="username" required/>
           <label for="signup-email"><h4>Enter your email</h4></label>

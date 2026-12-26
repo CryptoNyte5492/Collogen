@@ -23,13 +23,14 @@
             <p><strong>Value: </strong> {{i.value}}</p>
             <p><strong>Tags: </strong><span class="tag">{{i.tag}}</span></p>
             <p><strong>Notes: </strong><br> {{i.description}}</p>
-            <a href="{{url_for('delete_item', item_id=i.id)}}"><span class="material-symbols-outlined">delete</span></a>
+            <form method="POST" action="{{url_for('delete_item', item_id=i.id)}}" onsubmit="return confirm('Delete this item?')"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-link p-0" aria-label="Delete item"><span class="material-symbols-outlined">delete</span></button></form>
             <a><span class="material-symbols-outlined">edit</span></a>
           </div>
         {% endfor %}
     </div>
 
     <form id="add-item-form" method="POST" action="{{url_for('add_to_collection', collection_id=collection.id)}}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
       <h2>Add New Item</h2>
       
       <label><h6>Item Name</h6></label><br>
